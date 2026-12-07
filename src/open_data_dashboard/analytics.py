@@ -32,6 +32,25 @@ def filter_dataset(
     return out
 
 
+def _spreadsheet_text(value: object) -> object:
+    if not isinstance(value, str):
+        return value
+    stripped = value.lstrip()
+    leading_space = value[: len(value) - len(stripped)]
+    if stripped.startswith(("=", "+", "-", "@")) or any(
+        char in leading_space for char in "\t\r\n"
+    ):
+        return "'" + value
+    return value
+
+
+def export_rainfall_csv(filtered: pd.DataFrame) -> bytes:
+    """Export only rainfall fields, keeping district names literal in spreadsheets."""
+    exported = filtered.loc[:, REQUIRED_COLS].copy()
+    exported["District"] = exported["District"].map(_spreadsheet_text)
+    return exported.to_csv(index=False, lineterminator="\r\n").encode("utf-8")
+
+
 def compute_district_summary(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame(columns=["District", "Mean_Annual_mm", "Min_Annual_mm", "Max_Annual_mm"])

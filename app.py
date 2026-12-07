@@ -7,6 +7,7 @@ import streamlit as st
 from open_data_dashboard.analytics import (
     compute_district_summary,
     compute_monthly_profile,
+    export_rainfall_csv,
     filter_dataset,
     generate_insights,
     load_dataset,
@@ -47,6 +48,14 @@ c1, c2, c3 = st.columns(3)
 c1.metric("Records", len(filtered))
 c2.metric("Avg Annual (mm)", f"{filtered['Annual_mm'].mean():.1f}" if not filtered.empty else "0.0")
 c3.metric("Avg Monsoon (mm)", f"{filtered['Monsoon_mm'].mean():.1f}" if not filtered.empty else "0.0")
+
+st.download_button(
+    label="Download filtered data (CSV)",
+    data=export_rainfall_csv(filtered),
+    file_name="karnataka_rainfall_filtered.csv",
+    mime="text/csv",
+    disabled=filtered.empty,
+)
 
 st.subheader("Plain-Language Insights")
 for line in generate_insights(filtered):
