@@ -54,9 +54,11 @@ for line in generate_insights(filtered):
 
 col_left, col_right = st.columns(2)
 with col_left:
-    st.subheader("Average Annual Rainfall by District (mm)")
-    dist_df = compute_district_summary(filtered).set_index("District")
-    st.bar_chart(dist_df["Mean_Annual_mm"])
+    metric = st.selectbox("District comparison metric", ["Annual_mm", "Monsoon_mm"])
+    label = "Annual" if metric == "Annual_mm" else "Monsoon"
+    st.subheader(f"Average {label} Rainfall by District (mm)")
+    dist_df = compute_district_summary(filtered, metric=metric).set_index("District")
+    st.bar_chart(dist_df[f"Mean_{metric}"])
 
 with col_right:
     st.subheader("Monthly Rainfall Profile (mm)")

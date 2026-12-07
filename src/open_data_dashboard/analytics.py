@@ -32,15 +32,18 @@ def filter_dataset(
     return out
 
 
-def compute_district_summary(df: pd.DataFrame) -> pd.DataFrame:
+def compute_district_summary(df: pd.DataFrame, metric: str = "Annual_mm") -> pd.DataFrame:
+    if metric not in ("Annual_mm", "Monsoon_mm"):
+        raise ValueError("District comparison metric must be Annual_mm or Monsoon_mm.")
+    mean, minimum, maximum = f"Mean_{metric}", f"Min_{metric}", f"Max_{metric}"
     if df.empty:
-        return pd.DataFrame(columns=["District", "Mean_Annual_mm", "Min_Annual_mm", "Max_Annual_mm"])
+        return pd.DataFrame(columns=["District", mean, minimum, maximum])
     grouped = (
-        df.groupby("District", as_index=False)["Annual_mm"]
-        .agg(Mean_Annual_mm="mean", Min_Annual_mm="min", Max_Annual_mm="max")
-        .sort_values("Mean_Annual_mm", ascending=False)
+        df.groupby("District", as_index=False)[metric]
+        .agg(**{mean: "mean", minimum: "min", maximum: "max"})
+        .sort_values(mean, ascending=False)
     )
-    grouped["Mean_Annual_mm"] = grouped["Mean_Annual_mm"].round(1)
+    grouped[mean] = grouped[mean].round(1)
     return grouped
 
 
