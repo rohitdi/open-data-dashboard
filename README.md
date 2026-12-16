@@ -5,7 +5,7 @@ Interactive Karnataka district rainfall explorer built with Streamlit and pandas
 ## Features
 
 - Filters by Karnataka district and year range (`2020–2024` in the bundled sample).
-- Charts for average annual rainfall by district, monthly rainfall profile (`Jan–Dec`), and multi-year trends.
+- Charts for average annual or monsoon rainfall by district (select the district comparison metric), monthly rainfall profile (`Jan–Dec`), and multi-year trends.
 - Automatic plain-language insights (wettest/driest district, peak monsoon month, year-over-year change).
 - Local TTL cache fetcher (`open-data-fetch`) with optional `data.gov.in` API refresh and automatic offline fallback.
 
